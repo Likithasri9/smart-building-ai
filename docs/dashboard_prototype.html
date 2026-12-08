@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Building AI</title>
+<style>
+:root{--bg:#eef4fb;--card:#fff;--ink:#0f2747;--mut:#64748b;--line:#dbe5f1;--navy:#10264a;--blue:#2f7df6;--occ:#dbe9ff;--occb:#8db8ff;--un:#dff5ee;--unb:#7fd3b5;--pau:#ffe9d2;--paub:#f5a95b;--dis:#ffdcdc;--disb:#ef7777;--teal:#14b8a6;--green:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1424;--card:#13203a;--ink:#e6eefb;--mut:#9fb0c8;--line:#24365a;--occ:#1b3a6b;--un:#13403a;--pau:#4a3318;--dis:#4a1f25}}
+:root[data-theme="dark"]{--bg:#0b1424;--card:#13203a;--ink:#e6eefb;--mut:#9fb0c8;--line:#24365a;--occ:#1b3a6b;--un:#13403a;--pau:#4a3318;--dis:#4a1f25}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:flex;min-height:100vh}
+aside{width:178px;background:linear-gradient(180deg,#0e2244,#12305e);color:#fff;padding:14px 10px;flex:none;display:flex;flex-direction:column;gap:4px}
+.brand{text-align:center;padding:6px 0 14px}.brand b{font-size:20px;display:block;line-height:1.1}.brand small{font-size:10px;opacity:.8}
+nav a{display:block;padding:10px 12px;border-radius:8px;color:#dbe7fb;text-decoration:none;cursor:pointer;font-weight:500}nav a.on{background:var(--blue);color:#fff}nav a:hover:not(.on){background:#ffffff18}
+.tag{margin-top:auto;font-size:11px;opacity:.85;padding:10px;border-radius:10px;background:#ffffff14}
+main{flex:1;min-width:0;padding:14px 18px 24px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:26px;margin:0}.pill{background:#d9f5e4;color:#0f7a3b;border-radius:99px;padding:5px 12px;font-weight:600;font-size:13px}
+.sp{flex:1}.hd{font-size:12px;color:var(--mut)}.hd b{display:block;color:var(--ink);font-size:14px}
+.grid{display:grid;gap:12px}.g8{grid-template-columns:repeat(8,1fr)}.g3{grid-template-columns:1.1fr 1.1fr 1.3fr}.g2{grid-template-columns:1.7fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #1b3a6b14}
+.k{display:flex;gap:10px;align-items:center;padding:12px}.k b{font-size:20px;display:block;line-height:1.1}.k span{font-size:11px;color:var(--mut)}.k i{font-style:normal;font-size:22px}
+h3{margin:0 0 10px;font-size:15px}.row{display:flex;align-items:center;gap:14px}
+.sw{width:46px;height:26px;border-radius:99px;background:#b8c4d6;border:0;position:relative;cursor:pointer;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}.sw.on{background:var(--blue)}.sw.on::after{left:23px}
+.bar{height:8px;border-radius:9px;background:#b9e6e0;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--blue)}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.room{border:1.5px solid;border-radius:10px;padding:8px;cursor:pointer;display:flex;justify-content:space-between;font-size:12px;background:var(--card);color:var(--ink);text-align:left}
+.room b{text-decoration:underline;font-size:15px}.room.o{background:var(--occ);border-color:var(--occb)}.room.u{background:var(--un);border-color:var(--unb)}.room.p{background:var(--pau);border-color:var(--paub)}.room.d{background:var(--dis);border-color:var(--disb)}
+.room:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select,input[type=text]{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px}
+.leg{font-size:11px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 10px;border-radius:6px;cursor:pointer}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;width:100%}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini div{border-radius:10px;padding:10px;background:var(--un)}.mini b{font-size:17px;display:block}.mini span{font-size:11px;color:var(--mut)}
+.sim{font-size:11px;color:var(--mut)}.ok{color:var(--green);font-weight:700}
+.q{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
+@media(max-width:1100px){.g8{grid-template-columns:repeat(4,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media(max-width:700px){aside{display:none}.g8{grid-template-columns:repeat(2,1fr)}.rooms{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<aside><div class="brand"><b>Smart<br>Building AI</b><small>Intelligent Buildings.<br>Greener Tomorrow.</small></div>
+<nav id="nav"></nav><div class="tag"><b>Save Energy<br>Save Planet</b></div></aside>
+<main>
+<header><h1>Real-Time Dashboard</h1><span class="pill">● System Online</span><span class="sp"></span>
+<div class="hd"><b id="wx">Weather…</b>Open-Meteo</div><div class="hd"><b id="clk"></b>Local time</div><div class="hd"><b>Admin</b>Demo mode</div></header>
+<div class="grid g8" id="kpis"></div>
+<div class="grid g3" style="margin-top:12px">
+<div class="card"><h3>People Occupancy</h3><div class="row"><svg id="don" width="130" height="130" viewBox="0 0 42 42"></svg><div id="occtxt"></div></div><div class="bar"><i id="occbar"></i></div></div>
+<div class="card"><div class="row"><h3 style="margin:0;flex:1">Building Automation <span class="ok" id="aut">Active</span></h3><button class="sw on" id="autsw" aria-label="Toggle building automation"></button></div><p class="ok" style="margin:14px 0 6px">Energy Saving Mode: <span id="esm">ON</span></p><div class="sim" id="upd"></div></div>
+<div class="card"><h3>Energy Use Intensity (EUI)</h3><div class="row"><div style="flex:1"><b style="font-size:30px" id="eui"></b><div class="sim">kWh/m²/year</div></div><div><b id="ann"></b><div class="sim">Annual consumption (est.)</div></div></div><div class="sim" style="margin-top:8px">Building area: <b>4,300 m²</b> · Category: <b id="cat"></b> · Benchmark 120</div></div></div>
+<div class="grid g2" style="margin-top:12px"><div class="card"><div class="row" style="flex-wrap:wrap;margin-bottom:8px"><h3 style="margin:0">Building Layout – <span id="fl"></span></h3><span class="leg"><span><i class="dot" style="background:#2f7df6"></i>Occupied</span><span><i class="dot" style="background:#14b8a6"></i>Unoccupied</span><span><i class="dot" style="background:#f59e0b"></i>Paused</span><span><i class="dot" style="background:#ef4444"></i>Disconnected</span></span><span class="sp"></span><select id="flsel" aria-label="Floor"></select><input type="text" id="srch" placeholder="Search room…" aria-label="Search room"></div><div class="rooms" id="rooms"></div><div class="sim" style="margin-top:8px">Click a room to simulate a person entering/leaving. Right now all values are simulated.</div></div>
+<div class="card"><h3>Monthly Overview</h3><div class="mini"><div><b id="mchg"></b><span>vs last month</span></div><div><b id="mtot"></b><span>Total consumption</span></div><div><b id="msav"></b><span>Energy saved (est.)</span></div><div><b id="mcost"></b><span>Cost saved (est.)</span></div></div>
+<h3 style="margin-top:14px">Sustainability Insights (est.)</h3><div class="mini"><div><b id="co2"></b><span>kg CO₂ avoided</span></div><div><b id="trees"></b><span>Trees equivalent</span></div></div></div></div>
+<div class="grid g2" style="margin-top:12px"><div class="card"><div class="row" style="margin-bottom:6px"><h3 style="margin:0;flex:1">Power Consumption</h3><div class="tabs" id="tabs"></div></div><svg id="ch" viewBox="0 0 640 220" width="100%"></svg><div class="leg"><span><i class="dot" style="background:#9aa5b5"></i>Normal (simulated baseline)</span><span><i class="dot" style="background:#2f7df6"></i>Actual (simulated)</span><span><i class="dot" style="background:#16a34a"></i>Optimized (estimated)</span></div></div>
+<div><div class="card"><h3>AI Prediction <span class="sim">(demo model)</span></h3><div id="pred"></div></div><div class="card" style="margin-top:12px"><h3>Quick Controls</h3><div id="qc"></div><button class="btn" id="apply" style="margin-top:8px">Apply Changes</button><div class="sim" id="applymsg" style="margin-top:6px" aria-live="polite"></div></div></div></div>
+<p class="sim">All figures on this page are simulated demo data, not real sensor measurements. The prediction card uses a small demo scoring model in the browser; the scikit-learn pipeline runs in the backend project.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),TARIFF=8,EF=0.82,AREA=4300;
+["Dashboard","Rooms","AI Prediction","System Control","Analytics","Sustainability","Reports","Settings"].forEach((n,i)=>{const a=document.createElement("a");a.textContent=n;a.tabIndex=0;if(!i)a.className="on";a.onclick=()=>{[...$("nav").children].forEach(x=>x.className="");a.className="on";if(i)alert(n+" page: planned for the full project build.")};$("nav").appendChild(a)});
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const rooms=[];for(let f=1;f<=5;f++)for(let r=1;r<=10;r++){const x=rnd();rooms.push({id:f*100+r,f,st:x<.62?"o":x<.9?"u":x<.95?"p":"d",t:Math.round(21+rnd()*5),h:Math.round(40+rnd()*20),l:Math.round(rnd()*500),co2:Math.round(420+rnd()*700)})}
+rooms.forEach(r=>{if(r.st=="u"){r.l=Math.round(r.l/6);r.co2=Math.round(420+rnd()*120)}});
+const S={floor:1,auto:true,range:"Hourly",sel:null,q:{Lights:true,Fans:true,AC:true}};
+const NAMES={o:"Occupied",u:"Unoccupied",p:"Paused",d:"Disconnected"};
+// Demo scoring model (logistic form, hand-set weights) - NOT the trained sklearn model
+function predict(r){const z=-5.2+0.004*(r.l)+0.0045*(r.co2-420)+0.05*(r.t-21);const p=1/(1+Math.exp(-z));return{occ:p>=.5,conf:Math.round((p>=.5?p:1-p)*100)}}
+function render(){
+ const live=rooms.filter(r=>r.st!="d"),o=rooms.filter(r=>r.st=="o").length,u=rooms.filter(r=>r.st=="u").length,pct=Math.round(o/rooms.length*100);
+ const active=rooms.filter(r=>r.st=="o").length*3;
+ const k=[["🏢",1,"Building"],["🧱",5,"Floors"],["🚪",50,"Rooms"],["👥",o,"Occupied ("+pct+"%)"],["🧑‍🤝‍🧑",u,"Unoccupied"],["⚡","856 kWh","This month"],["₹","₹"+(856*TARIFF).toLocaleString(),"Energy cost"],["🌿",(856*.12*EF/1000*12).toFixed(2)+" t","CO₂ saved (est.)"]];
+ $("kpis").innerHTML=k.map(x=>`<div class="card k"><i>${x[0]}</i><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join("");
+ const c=2*Math.PI*15.9;$("don").innerHTML=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="#b9e6e0" stroke-width="5"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#2f7df6" stroke-width="5" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 21 21)"/><text x="21" y="22" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor">${pct}%</text><text x="21" y="28" text-anchor="middle" font-size="3.6" fill="#64748b">Occupied</text>`;
+ $("occtxt").innerHTML=`<div><b style="color:#2f7df6">● Occupied</b><br>${o} Rooms</div><div style="margin-top:8px"><b style="color:#14b8a6">● Unoccupied</b><br>${rooms.length-o} Rooms</div>`;$("occbar").style.width=pct+"%";
+ const ann=Math.round(856*12*(1+S.auto*0)*1000)/1000*15.2;$("ann").textContent=(156856.99).toLocaleString()+" kWh";const eui=156856.99/AREA;$("eui").textContent=eui.toFixed(2);$("cat").textContent=eui<80?"A+ Excellent":eui<120?"B Good":"C Average";
+ $("mchg").textContent="↓ 12%";$("mtot").textContent="856 kWh";const sv=Math.round(856*(S.auto?.12:0)/(.88)*10)/10;$("msav").textContent=sv+" kWh";$("mcost").textContent="₹"+Math.round(sv*TARIFF);
+ const co=sv*EF;$("co2").textContent=co.toFixed(1);$("trees").textContent=(co/21).toFixed(1);
+ $("aut").textContent=S.auto?"Active":"Paused";$("autsw").className="sw"+(S.auto?" on":"");$("esm").textContent=S.auto?"ON":"OFF";$("upd").textContent="Last updated: "+new Date().toLocaleString()+" · simulated";
+ $("fl").textContent="Floor "+S.floor;
+ const q=$("srch").value.trim();
+ $("rooms").innerHTML=rooms.filter(r=>r.f==S.floor&&String(r.id).includes(q)).map(r=>`<button class="room ${r.st}" data-id="${r.id}"><b>${r.id}</b><span style="text-align:right">🌡 ${r.t}°C<br>${NAMES[r.st]}</span></button>`).join("");
+ document.querySelectorAll(".room").forEach(e=>e.onclick=()=>{const r=rooms.find(x=>x.id==e.dataset.id);S.sel=r;if(r.st=="o"){r.st="u";r.l=Math.round(r.l/6);r.co2=450}else if(r.st=="u"){r.st="o";r.l=400;r.co2=900}render()});
+ const r=S.sel||rooms.find(x=>x.id==107),p=predict(r);
+ $("pred").innerHTML=`<div class="row"><div style="font-size:34px;color:${p.occ?"#2f7df6":"#16a34a"}">${p.occ?"👤":"✔"}</div><div><b>Room ${r.id}</b><br>Predicted: <b>${p.occ?"Occupied":"Unoccupied"}</b></div></div><div class="bar" style="background:#e2e8f0"><i style="width:${p.conf}%;background:#16a34a"></i></div><div class="sim">Confidence: ${p.conf}% · inputs: light ${r.l} lux, CO₂ ${r.co2} ppm, ${r.t}°C</div>`;
+ $("qc").innerHTML=Object.keys(S.q).map(n=>`<div class="q"><span>${n}</span><button class="sw${S.q[n]?" on":""}" data-q="${n}" aria-label="Toggle ${n}"></button></div>`).join("");
+ document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{S.q[b.dataset.q]=!S.q[b.dataset.q];render()});
+ chart();
+}
+function series(n,base,amp){const a=[],b=[],c=[];for(let i=0;i<n;i++){const w=Math.sin(i/n*Math.PI*2-1.6)*amp+base,s=(Math.sin(i*1.7)+1)*3;a.push(w+22+s);b.push(w+s);c.push((w+s)*(S.auto?.83:1)-4)}return[a,b,c]}
+function chart(){const cfg={Hourly:[25,95,40],Daily:[7,900,120],Weekly:[8,6200,700],Monthly:[12,25000,3500]}[S.range],lab={Hourly:i=>i%4==0?(i%12||12)+(i<12?"AM":"PM"):"",Daily:i=>"D"+(i+1),Weekly:i=>"W"+(i+1),Monthly:i=>"M"+(i+1)}[S.range];
+ const n=S.range=="Hourly"?25:cfg[0],d=series(n,cfg[1],cfg[2]),mx=Math.max(...d[0])*1.08,X=i=>45+i*(580/(n-1)),Y=v=>195-(v/mx)*175;
+ let s="";for(let g=0;g<=4;g++){const y=195-g*43.75;s+=`<line x1="45" x2="625" y1="${y}" y2="${y}" stroke="#94a3b844"/><text x="40" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(mx*g/4)}</text>`}
+ for(let i=0;i<n;i++)s+=`<text x="${X(i)}" y="212" text-anchor="middle" font-size="10" fill="#64748b">${lab(i)}</text>`;
+ ["#9aa5b5","#2f7df6","#16a34a"].forEach((c,k)=>s+=`<polyline fill="none" stroke="${c}" stroke-width="2.2" points="${d[k].map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`);
+ $("ch").innerHTML=s+`<text x="12" y="12" font-size="10" fill="#64748b">kWh</text>`}
+$("tabs").innerHTML=["Hourly","Daily","Weekly","Monthly"].map(t=>`<button class="${t==S.range?"on":""}" data-t="${t}">${t}</button>`).join("");
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.range=b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.className=x==b?"on":"");chart()});
+$("flsel").innerHTML=[1,2,3,4,5].map(f=>`<option value="${f}">Floor ${f}</option>`).join("");$("flsel").onchange=e=>{S.floor=+e.target.value;render()};$("srch").oninput=render;
+$("autsw").onclick=()=>{S.auto=!S.auto;render()};
+$("apply").onclick=()=>{const on=Object.keys(S.q).filter(k=>S.q[k]).join(", ")||"none";$("applymsg").textContent="Simulation updated at "+new Date().toLocaleTimeString()+" — enabled: "+on+". No real devices were switched."};
+setInterval(()=>$("clk").textContent=new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"medium"}),1000);$("clk").textContent=new Date().toLocaleString();
+fetch("https://api.open-meteo.com/v1/forecast?latitude=13.08&longitude=80.27&current=temperature_2m,relative_humidity_2m").then(r=>r.json()).then(j=>{$("wx").textContent=Math.round(j.current.temperature_2m)+"°C · "+j.current.relative_humidity_2m+"% RH"}).catch(()=>{$("wx").textContent="Weather unavailable"});
+render();
+</script></body></html>

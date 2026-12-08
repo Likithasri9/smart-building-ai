@@ -1,0 +1,15 @@
+# Optional Render blueprint. Set the secret values in the Render dashboard, not here.
+services:
+  - type: web
+    name: smart-building-ai-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - { key: DB_BACKEND, value: supabase }
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }
+      - { key: ADMIN_API_KEY, sync: false }
+      - { key: DEVICE_API_KEY, sync: false }

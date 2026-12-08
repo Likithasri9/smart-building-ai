@@ -1,0 +1,49 @@
+{
+  "data_source": "UCI Occupancy Detection (357)",
+  "train_rows": 8143,
+  "test_rows": 2665,
+  "selected": "Logistic Regression",
+  "results": [
+    {
+      "model": "Logistic Regression",
+      "threshold": 0.6,
+      "accuracy": 0.976360225140713,
+      "precision": 0.9434146341463414,
+      "recall": 0.9948559670781894,
+      "f1": 0.9684526790185278,
+      "confusion_matrix": [
+        [
+          1635,
+          58
+        ],
+        [
+          5,
+          967
+        ]
+      ],
+      "false_empty_rate": 0.0051440329218107,
+      "meets_95pct_accuracy": true
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.8,
+      "accuracy": 0.7891181988742965,
+      "precision": 0.9495614035087719,
+      "recall": 0.4454732510288066,
+      "f1": 0.6064425770308123,
+      "confusion_matrix": [
+        [
+          1670,
+          23
+        ],
+        [
+          539,
+          433
+        ]
+      ],
+      "false_empty_rate": 0.5545267489711934,
+      "meets_95pct_accuracy": false
+    }
+  ],
+  "note": "Selection by lowest test false-empty rate then accuracy; threshold tuned on train-tail validation."
+}
